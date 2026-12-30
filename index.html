@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>موزة — رفيقة مريم الشخصية</title>
+  <meta name="description" content="موزة رفيقتكِ اليومية الهادئة لتنظيم العبادات، المصحف بالتجويد، الدراسة، المهمات، العادات، المصروفات، المشروعات، واليقظة الذهنية." />
+  <meta name="theme-color" content="#0E4347" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="موزة" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+  <!-- Arabic Typography: Tajawal (UI) + Amiri & Amiri Quran (Quran & Warm Headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script>
+    // Apply saved theme immediately to avoid flash
+    try {
+      const s = JSON.parse(localStorage.getItem('moza_state_v1') || '{}');
+      if (s.prefs && s.prefs.theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      if (s.prefs && s.prefs.quranSize) {
+        document.documentElement.style.setProperty('--quran-size', s.prefs.quranSize + 'px');
+      }
+    } catch (_) {}
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar Rail -->
+    <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
+      <div class="sidebar-brand">
+        <img src="./icons/logo.png" alt="شعار موزة" />
+        <div>
+          <div class="brand-name">موزة</div>
+          <div class="brand-sub" id="sidebar-user-sub">رفيقة مريم اليومية</div>
+        </div>
+      </div>
+
+      <div class="side-group-label">مساحتكِ اليومية</div>
+      <button class="side-btn" data-nav="home"><span data-ic="home"></span><span>الرئيسية</span></button>
+      <button class="side-btn" data-nav="tasks"><span data-ic="checkSquare"></span><span>المهمات والأهداف</span></button>
+      <button class="side-btn" data-nav="habits"><span data-ic="flame"></span><span>العادات اليومية</span></button>
+      <button class="side-btn" data-nav="worship"><span data-ic="moon"></span><span>العبادات والمصحف</span></button>
+
+      <div class="side-group-label">التنظيم والحياة</div>
+      <button class="side-btn" data-nav="study"><span data-ic="bookOpen"></span><span>الدراسة والامتحانات</span></button>
+      <button class="side-btn" data-nav="cycle"><span data-ic="heart"></span><span>دورتي والروتين</span></button>
+      <button class="side-btn" data-nav="expenses"><span data-ic="wallet"></span><span>المصروفات</span></button>
+      <button class="side-btn" data-nav="projects"><span data-ic="lightbulb"></span><span>المشروعات والأفكار</span></button>
+
+      <div class="side-group-label">السكينة والبيانات</div>
+      <button class="side-btn" data-nav="mind"><span data-ic="wind"></span><span>اليقظة والأصوات</span></button>
+      <button class="side-btn" data-nav="profile"><span data-ic="user"></span><span>بياناتي وتفضيلاتي</span></button>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-wrap">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-right">
+          <img src="./icons/logo.png" alt="موزة" class="topbar-logo" />
+          <div class="topbar-titles">
+            <div class="topbar-title" id="topbar-title">موزة</div>
+            <div class="topbar-sub" id="topbar-sub">مساحتكِ الهادئة، يا مريم</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btn-theme" title="تبديل الوضع الليلي المريح للعين" aria-label="تبديل المظهر">
+            <span data-ic="sunMoon"></span>
+          </button>
+          <button class="icon-btn" id="btn-share-modal" title="تثبيت ومشاركة التطبيق وتحديثاته" aria-label="مشاركة وتثبيت">
+            <span data-ic="share"></span>
+            <span class="dot" id="update-dot" style="display:none"></span>
+          </button>
+          <button class="icon-btn" data-nav="profile" title="بياناتي وتفضيلاتي" aria-label="الملف الشخصي">
+            <span data-ic="user"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Update Notification Banner -->
+      <div class="update-banner" id="update-banner" role="status" aria-live="polite">
+        <div class="u-text">
+          <span data-ic="sparkles"></span>
+          <div>
+            <strong id="update-banner-title">يتوفر تحديث جديد لتطبيق موزة</strong>
+            <div class="text-xs" id="update-banner-sub" style="opacity:.86">مزايا وتحسينات جديدة جاهزة لكِ الآن بدون إعادة إرسال الملف.</div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="u-btn" id="btn-apply-update">تحديث الآن</button>
+          <button class="mp-btn" id="btn-dismiss-update" title="إخفاء مؤقت"><span data-ic="x"></span></button>
+        </div>
+      </div>
+
+      <!-- Dynamic Page Content -->
+      <main id="app-view" class="page-container"></main>
+
+      <footer class="moza-footer">
+        صُنع بكل محبة واهتمام ليكون رفيقكِ الهادئ يا مريم · موزة <span id="footer-ver">v1.0.0</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Persistent Floating Mini Audio Player -->
+  <div class="mini-player" id="mini-player" role="region" aria-label="مشغّل الصوت">
+    <div class="mp-icon" id="mp-icon-box"><span data-ic="headphones"></span></div>
+    <div class="mp-info" id="mp-open-page">
+      <div class="mp-title" id="mp-title">سورة الفاتحة</div>
+      <div class="mp-sub" id="mp-sub">الشيخ ماهر المعيقلي</div>
+    </div>
+    <div class="mp-controls">
+      <button class="mp-btn" id="mp-prev" title="السورة السابقة"><span data-ic="skipNext"></span></button>
+      <button class="mp-btn play" id="mp-toggle" title="تشغيل أو إيقاف"><span data-ic="play"></span></button>
+      <button class="mp-btn" id="mp-next" title="السورة التالية"><span data-ic="skipPrev"></span></button>
+      <button class="mp-btn" id="mp-close" title="إغلاق المشغّل"><span data-ic="x"></span></button>
+    </div>
+    <div class="mp-progress"><span id="mp-prog-bar"></span></div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <button class="bnav-btn" data-nav="home"><span data-ic="home"></span><span>الرئيسية</span></button>
+    <button class="bnav-btn" data-nav="worship"><span data-ic="moon"></span><span>العبادات</span></button>
+    <button class="bnav-btn" data-nav="tasks"><span data-ic="checkSquare"></span><span>المهمات</span></button>
+    <button class="bnav-btn" data-nav="study"><span data-ic="bookOpen"></span><span>الدراسة</span></button>
+    <button class="bnav-btn" id="btn-more-menu"><span data-ic="grid"></span><span>المزيد</span></button>
+  </nav>
+
+  <!-- Generic Modal Backdrop -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal-box" id="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modal-title">عنوان</h3>
+        <button class="icon-btn" id="modal-close" style="width:34px;height:34px" aria-label="إغلاق"><span data-ic="x"></span></button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+  <!-- Scripts (ordered carefully) -->
+  <script src="./js/surah-meta.js"></script>
+  <script src="./js/islamic-data.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/audio-engine.js"></script>
+  <script src="./js/pages-core.js"></script>
+  <script src="./js/pages-worship.js"></script>
+  <script src="./js/pages-life.js"></script>
+  <script src="./js/pages-mind.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "name": "موزة — رفيقة مريم الشخصية",
+  "short_name": "موزة",
+  "description": "رفيقك الشخصي اليومي الهادئ لتنظيم العبادات، الدراسة، المهمات، العادات، المصروفات، اليقظة الذهنية، والعناية بالذات.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#FCF5E9",
+  "theme_color": "#0E4347",
+  "categories": ["lifestyle", "productivity", "education"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "العبادات والمصحف",
+      "url": "./index.html#worship",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "مهماتي اليوم",
+      "url": "./index.html#tasks",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "تنظيم الدراسة",
+      "url": "./index.html#study",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "اليقظة والأصوات الهادئة",
+      "url": "./index.html#mind",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
